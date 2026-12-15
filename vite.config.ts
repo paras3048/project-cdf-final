@@ -19,7 +19,7 @@ export default defineConfig({
   },
 
   optimizeDeps: {
-    exclude: ["lucide-react"], // ✅ Keep exclusions
+    exclude: [],
   },
 
   css: {

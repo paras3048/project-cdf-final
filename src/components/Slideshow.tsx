@@ -1,88 +1,71 @@
-// Import necessary React hooks
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { SLIDES } from '../data';
+import { IcArrow } from './icons';
 
-// Define slide data structure
-const slides = [
-  {
-    image: "/images/slides/1.jpg",
-    title: "A Student-Run Incubator for Social Impact",
-    description: "Innovating for a better tomorrow"
-  },
-  {
-    image: "/images/slides/1.png",
-    title: "Driving Change",
-    description: "Creating sustainable solutions"
-  },
-  {
-    image: "/images/slides/3.jpg",
-    title: "Building the Future",
-    description: "Together we achieve more"
-  }
-];
-
+/* Full-bleed hero: crossfading photos with a slow zoom and progress pills. */
 export default function Slideshow() {
-  // State to track current slide index
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [i, setI] = useState(0);
 
-  // Effect to automatically advance slides
   useEffect(() => {
-    // Set up automatic slide transition
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 5000); // Change slide every 5 seconds
-
-    // Cleanup timer on component unmount
-    return () => clearInterval(timer);
-  }, []);
+    const t = setTimeout(() => setI((p) => (p + 1) % SLIDES.length), 6000);
+    return () => clearTimeout(t);
+  }, [i]);
 
   return (
-    // Main slideshow container
-    <div className="relative w-full h-screen overflow-hidden bg-black">
-      {/* Map through slides and render each one */}
-      {slides.map((slide, index) => (
+    <section className="relative isolate h-[100svh] min-h-[620px] w-full overflow-hidden bg-ink">
+      {SLIDES.map((s, n) => (
         <div
-          key={index}
-          className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ${
-            index === currentSlide ? 'opacity-100' : 'opacity-0'
-          }`}
+          key={s.image}
+          className={`absolute inset-0 transition-opacity duration-[1200ms] ${n === i ? 'opacity-100' : 'opacity-0'}`}
         >
-          {/* Individual slide container */}
-          <div className="relative w-full h-full">
-            {/* Slide background image */}
-            <img
-              src={slide.image}
-              alt={slide.title}
-              className="absolute inset-0 w-full h-full object-cover opacity-80"
-            />
-            {/* Slide content overlay */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center text-white px-4">
-                {/* Slide title */}
-                <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl font-bold mb-4 drop-shadow-lg">
-                  {slide.title}
-                </h2>
-                {/* Slide description */}
-                <p className="text-lg md:text-xl lg:text-2xl drop-shadow-lg">
-                  {slide.description}
-                </p>
-              </div>
-            </div>
-          </div>
+          <img
+            src={s.image}
+            alt=""
+            className={`h-full w-full object-cover ${n === i ? 'animate-kenburns' : ''}`}
+          />
         </div>
       ))}
-      
-      {/* Slide navigation dots */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3 z-10">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            className={`w-3 h-3 rounded-full transition-all duration-300 ${
-              index === currentSlide ? 'bg-white scale-125' : 'bg-white/50 hover:bg-white/75'
-            }`}
-            onClick={() => setCurrentSlide(index)}
-          />
-        ))}
+      {/* flat scrims, no gradients */}
+      <div className="absolute inset-0 bg-ink/45" />
+      <div className="absolute inset-y-0 left-0 w-full bg-ink/25 md:w-[62%]" />
+
+      <div className="wrap relative flex h-full flex-col justify-end pb-12 sm:pb-20">
+        <div className="max-w-3xl text-white">
+          <div className="relative min-h-[2.1em] text-[40px] font-extrabold leading-[1.04] sm:text-[60px] lg:text-[80px]">
+            {SLIDES.map((s, n) => (
+              <h1
+                key={s.title}
+                aria-hidden={n !== i}
+                className={`absolute inset-x-0 bottom-0 transition duration-700 ${
+                  n === i ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+                }`}
+              >
+                {s.title}
+              </h1>
+            ))}
+          </div>
+          <p className="mt-5 text-lg text-white/85 sm:text-xl">{SLIDES[i].description}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/about-cdf" className="btn bg-white text-ink hover:bg-white/85">
+              Discover our work <IcArrow size={16} weight="bold" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-10 flex gap-2.5" role="tablist" aria-label="Hero slides">
+          {SLIDES.map((s, n) => (
+            <button
+              key={s.image}
+              role="tab"
+              aria-selected={n === i}
+              aria-label={`Show slide ${n + 1}`}
+              onClick={() => setI(n)}
+              className={`h-2.5 rounded-full transition-all duration-500 ${n === i ? 'w-8 bg-white' : 'w-2.5 bg-white/40 hover:bg-white/70'}`}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

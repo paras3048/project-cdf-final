@@ -1,316 +1,57 @@
-import React from 'react';
+import { PageShell, PageHero, Reveal, IconTile } from '../components/ui';
+import { LINKS, SCOPE } from '../data';
+import { LinkedInLogo } from '../components/BrandLogos';
+import { IcReport, IcOut, IcMegaphone, IcPen, IcNetwork } from '../components/icons';
+
+const ICONS = [IcMegaphone, IcPen, IcNetwork];
 
 export default function ImpactReport() {
   return (
-    <div className="relative w-full min-h-screen overflow-hidden bg-[#f7f7f5]">
-
-      {/* =====================================================
-          DECORATIVE BACKGROUND
-      ====================================================== */}
-
-      <div className="absolute inset-0 pointer-events-none opacity-30">
-
-        <svg
-          className="absolute inset-0 w-full h-full"
-          viewBox="0 0 1440 1400"
-          preserveAspectRatio="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <g
-            fill="none"
-            stroke="#d9c9ed"
-            strokeWidth="2"
-          >
-            <path d="M-100 100 C100 0 250 30 370 160 C490 290 590 280 720 160 C850 40 990 30 1120 150 C1250 270 1380 250 1540 120" />
-
-            <path d="M-100 145 C100 45 250 75 370 205 C490 335 590 325 720 205 C850 85 990 75 1120 195 C1250 315 1380 295 1540 165" />
-
-            <path d="M-100 190 C100 90 250 120 370 250 C490 380 590 370 720 250 C850 130 990 120 1120 240 C1250 360 1380 340 1540 210" />
-
-            <path d="M-100 1100 C100 1000 250 1030 370 1160 C490 1290 590 1280 720 1160 C850 1040 990 1030 1120 1150 C1250 1270 1380 1250 1540 1120" />
-
-            <path d="M-100 1145 C100 1045 250 1075 370 1205 C490 1335 590 1325 720 1205 C850 1085 990 1075 1120 1195 C1250 1315 1380 1295 1540 1165" />
-          </g>
-        </svg>
-
-      </div>
-
-
-      {/* =====================================================
-          BLUE DECORATIVE SHAPE
-      ====================================================== */}
-
-      <div
-        className="
-          absolute
-          top-[-90px]
-          right-[-220px]
-          w-[360px]
-          h-[260px]
-          sm:w-[500px]
-          sm:h-[360px]
-          md:w-[650px]
-          md:h-[450px]
-          bg-[#318bc1]
-          rotate-[10deg]
-          rounded-[35%_5%_30%_10%]
-          opacity-80
-          pointer-events-none
-        "
+    <PageShell>
+      <PageHero
+        eyebrow="Knowledge Hub · Impact Report"
+        eyebrowIcon={IcReport}
+        title="Impact Report"
+        intro="A quantitative review of our strategy, content and capacity-building engagements across our client partnerships."
       />
-
-
-      {/* =====================================================
-          GREEN DECORATIVE SHAPE
-      ====================================================== */}
-
-      <div
-        className="
-          absolute
-          bottom-[-130px]
-          left-[-220px]
-          w-[360px]
-          h-[260px]
-          sm:w-[500px]
-          sm:h-[360px]
-          md:w-[650px]
-          md:h-[450px]
-          bg-[#8bc21f]
-          rotate-[-8deg]
-          rounded-[10%_35%_5%_30%]
-          opacity-80
-          pointer-events-none
-        "
-      />
-
-
-      {/* =====================================================
-          MAIN CONTENT
-      ====================================================== */}
-
-      <div
-        className="
-          relative
-          z-10
-          w-full
-          px-4
-          sm:px-6
-          md:px-8
-          pt-20
-          sm:pt-24
-          pb-20
-          sm:pb-24
-        "
-      >
-
-        <div className="max-w-5xl mx-auto">
-
-
-          {/* =================================================
-              PAGE HEADER
-          ================================================= */}
-
-          <div className="text-center mb-10 sm:mb-14">
-
-            <h1
-              className="
-                text-3xl
-                sm:text-4xl
-                md:text-5xl
-                font-bold
-                text-gray-900
-                tracking-tight
-              "
-            >
-              Impact Report
-            </h1>
-
-            <div
-              className="
-                w-16
-                sm:w-20
-                h-1
-                bg-[#5c438c]
-                rounded-full
-                mx-auto
-                mt-4
-                sm:mt-5
-              "
-            />
-
-          </div>
-
-
-          {/* =================================================
-              CENTERED IMPACT REPORT CARD
-          ================================================= */}
-
-          <div className="flex justify-center">
-
-            <a
-              href="https://www.linkedin.com/feed/update/urn:li:activity:7493735810815393793"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View CDF MAC Chapter Impact Report on LinkedIn"
-              className="
-                group
-                block
-                w-full
-                max-w-3xl
-                bg-white
-                rounded-2xl
-                sm:rounded-3xl
-                overflow-hidden
-                border
-                border-gray-100
-                shadow-[0_8px_30px_rgba(0,0,0,0.08)]
-                transition-all
-                duration-500
-                ease-out
-                hover:-translate-y-2
-                hover:scale-[1.01]
-                hover:shadow-[0_25px_60px_rgba(0,0,0,0.15)]
-                focus:outline-none
-                focus:ring-2
-                focus:ring-[#5c438c]
-                focus:ring-offset-2
-              "
-            >
-
-              {/* =================================================
-                  IMPACT REPORT IMAGE
-              ================================================= */}
-
-              <div
-                className="
-                  relative
-                  w-full
-                  aspect-[16/10]
-                  sm:aspect-[16/9]
-                  overflow-hidden
-                  bg-gray-100
-                "
-              >
-
-                <img
-                  src="/images/resources/12.png"
-                  alt="CDF MAC Chapter Impact Report"
-                  className="
-                    w-full
-                    h-full
-                    object-cover
-                    transition-transform
-                    duration-700
-                    group-hover:scale-105
-                  "
-                />
-
-                <div
-                  className="
-                    absolute
-                    inset-0
-                    bg-black/0
-                    group-hover:bg-black/10
-                    transition-all
-                    duration-500
-                  "
-                />
-
+      <section className="pb-24 sm:pb-32">
+        <div className="wrap">
+          <Reveal className="grid overflow-hidden rounded-5xl bg-ink text-white shadow-lift lg:grid-cols-[.9fr_1.1fr]">
+            <div className="bg-[#111] p-6 sm:p-10">
+              <img src="/images/resources/12.png" alt="Cover of the CDF MAC Chapter Impact Report" className="mx-auto w-full max-w-[420px] rounded-2xl shadow-lift" />
+            </div>
+            <div className="flex flex-col justify-center p-8 sm:p-12">
+              <p className="text-sm font-bold text-leaf">CDF MAC Chapter</p>
+              <h2 className="mt-3 text-[34px] font-extrabold leading-[1.05] sm:text-[48px]">Our impact, in numbers and stories.</h2>
+              <p className="mt-5 text-lg leading-relaxed text-white/75">
+                The report covers what our student teams delivered for partners, the work behind it and what
+                changed as a result. Read the full report on LinkedIn.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={LINKS.impactReport} target="_blank" rel="noreferrer" className="btn-leaf hover:!bg-white">
+                  <LinkedInLogo size={18} /> View the report <IcOut size={16} weight="bold" />
+                </a>
               </div>
+            </div>
+          </Reveal>
 
-
-              {/* =================================================
-                  CARD CONTENT
-              ================================================= */}
-
-              <div
-                className="
-                  px-6
-                  py-6
-                  sm:px-8
-                  sm:py-7
-                "
-              >
-
-                <h2
-                  className="
-                    font-['Times_New_Roman']
-                    text-xl
-                    sm:text-2xl
-                    font-semibold
-                    text-gray-900
-                    text-center
-                    transition-colors
-                    duration-300
-                    group-hover:text-[#5c438c]
-                  "
-                >
-                  CDF MAC Chapter Impact Report
-                </h2>
-
-
-                <p
-                  className="
-                    mt-2
-                    text-sm
-                    sm:text-base
-                    text-gray-500
-                    text-center
-                  "
-                >
-                  View our Impact Report
-                </p>
-
-
-                <div
-                  className="
-                    w-10
-                    h-1
-                    bg-[#5c438c]
-                    rounded-full
-                    mx-auto
-                    mt-4
-                    transition-all
-                    duration-300
-                    group-hover:w-16
-                  "
-                />
-
-              </div>
-
-            </a>
-
+          <div className="mt-20">
+            <Reveal>
+              <p className="text-sm font-bold text-leaf-deep">What the report covers</p>
+              <h2 className="h-section mt-3 max-w-2xl">Three practices, one review.</h2>
+            </Reveal>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {SCOPE.map((s, n) => (
+                <Reveal key={s.key} delay={n * 100} className="card p-7">
+                  <IconTile icon={ICONS[n]} tone={(['leaf', 'sky', 'sun'] as const)[n]} />
+                  <h3 className="mt-5 text-xl font-extrabold">{s.title}</h3>
+                  <p className="mt-2 text-[15px] text-ink-soft">{s.items.map((i) => i.name).join(' · ')}</p>
+                </Reveal>
+              ))}
+            </div>
           </div>
-
-
-          {/* =================================================
-              BOTTOM DECORATIVE ELEMENT
-          ================================================= */}
-
-          <div
-            className="
-              flex
-              justify-center
-              items-center
-              gap-2
-              sm:gap-3
-              mt-12
-              sm:mt-16
-            "
-          >
-
-            <div className="w-8 sm:w-12 h-1 rounded-full bg-[#318bc1]" />
-
-            <div className="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-[#8bc21f]" />
-
-            <div className="w-14 sm:w-20 h-1 rounded-full bg-[#5c438c]" />
-
-          </div>
-
         </div>
-
-      </div>
-
-    </div>
+      </section>
+    </PageShell>
   );
 }

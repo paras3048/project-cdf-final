@@ -1,6 +1,5 @@
 import type { Person } from '../data';
-import { IcMail } from './icons';
-import { LinkedInLogo } from './BrandLogos';
+import { LinkedInLogo, GmailLogo } from './BrandLogos';
 
 /* Photo-first member card: portrait fills the card, links float on the
    photo, name and role sit on a frosted panel at the bottom. */
@@ -31,9 +30,9 @@ export default function PersonCard({ p, big = false }: { p: Person; big?: boolea
         <a
           href={`mailto:${p.email}`}
           aria-label={`Email ${p.name}`}
-          className={`grid place-items-center rounded-full bg-white/85 text-ink backdrop-blur transition hover:bg-leaf ${big ? 'h-11 w-11' : 'h-9 w-9'}`}
+          className={`grid place-items-center rounded-full bg-white/85 backdrop-blur transition hover:scale-110 hover:bg-white ${big ? 'h-11 w-11' : 'h-9 w-9'}`}
         >
-          <IcMail size={big ? 20 : 17} />
+          <GmailLogo size={big ? 19 : 16} />
         </a>
       </div>
 

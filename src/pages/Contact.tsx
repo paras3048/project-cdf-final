@@ -2,7 +2,7 @@ import type { ElementType, ReactNode } from 'react';
 import { PageShell, PageHero, Reveal, IconTile } from '../components/ui';
 import { LINKS } from '../data';
 import { IcMail, IcPin, IcPhone, IcCalendar, IcOut, IcArrow } from '../components/icons';
-import { LinkedInLogo, InstagramLogo, YouTubeLogo } from '../components/BrandLogos';
+import { LinkedInLogo, InstagramLogo, YouTubeLogo, GmailLogo } from '../components/BrandLogos';
 
 const PHONES = [
   { num: '+91 97170 62028', tel: '+919717062028', who: 'Medhansh, Co-President' },
@@ -18,7 +18,7 @@ export default function Contact() {
         title="Contact us."
         intro="Have a question, an idea, or want to collaborate, volunteer or simply connect? We'd love to hear from you."
       >
-        <a href={`mailto:${LINKS.email}`} className="btn-ink"><IcMail size={18} /> {LINKS.email}</a>
+        <a href={`mailto:${LINKS.email}`} className="btn-ghost"><GmailLogo size={18} /> {LINKS.email}</a>
         <a href={LINKS.calendly} target="_blank" rel="noreferrer" className="btn-ghost"><IcCalendar size={18} /> Book a meeting</a>
       </PageHero>
 
@@ -39,7 +39,7 @@ export default function Contact() {
                 ))}
               </div>
             </Item>
-            <Item icon={IcMail} tone="sun" title="Email us" delay={160}>
+            <Item icon={GmailLogo} tone="sun" title="Email us" delay={160}>
               <a href={`mailto:${LINKS.email}`} className="text-[17px] font-bold text-ink hover:text-sky">{LINKS.email}</a>
             </Item>
             <Reveal delay={240}>

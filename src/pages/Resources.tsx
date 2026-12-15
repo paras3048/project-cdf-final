@@ -1,6 +1,7 @@
 import { PageShell, PageHero, Reveal } from '../components/ui';
 import { RESOURCES } from '../data';
-import { IcLibrary, IcNotion, IcOut } from '../components/icons';
+import { IcLibrary, IcOut } from '../components/icons';
+import { NotionLogo } from '../components/BrandLogos';
 
 export default function Resources() {
   return (
@@ -22,7 +23,7 @@ export default function Resources() {
                 <div className="flex flex-1 items-end justify-between gap-4 p-6">
                   <div>
                     <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-sky-deep">
-                      <IcNotion size={14} weight="fill" /> {r.kind}
+                      <NotionLogo size={15} /> {r.kind}
                     </span>
                     <h3 className="mt-3 text-xl font-extrabold leading-snug">{r.title}</h3>
                   </div>

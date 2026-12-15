@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import Backdrop from './Backdrop';
 import { LINKS, NAV } from '../data';
-import { IcPin, IcMail, IcOut, IcArrow } from './icons';
-import { LinkedInLogo, InstagramLogo, YouTubeLogo } from './BrandLogos';
+import { IcPin, IcOut, IcArrow } from './icons';
+import { LinkedInLogo, InstagramLogo, YouTubeLogo, GmailLogo } from './BrandLogos';
 
 const SOCIAL = [
   { href: LINKS.linkedin, label: 'LinkedIn', sub: 'Follow our journey', icon: LinkedInLogo },
@@ -28,7 +28,7 @@ export default function Footer() {
               Get in touch <IcArrow size={16} weight="bold" />
             </Link>
             <a href={`mailto:${LINKS.email}`} className="btn break-all bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">
-              <IcMail size={18} /> {LINKS.email}
+              <GmailLogo size={18} /> {LINKS.email}
             </a>
           </div>
         </div>

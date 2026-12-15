@@ -1,6 +1,7 @@
 import { PageShell, PageHero, Reveal } from '../components/ui';
 import { PODCASTS } from '../data';
-import { IcPodcast, IcSpotify, IcPlay, IcOut } from '../components/icons';
+import { IcPodcast, IcPlay, IcOut } from '../components/icons';
+import { SpotifyLogo } from '../components/BrandLogos';
 
 export default function Podcast() {
   const [feature, ...rest] = PODCASTS;
@@ -23,7 +24,7 @@ export default function Podcast() {
               <div className="flex flex-col justify-between gap-10 p-8 sm:p-12">
                 <div>
                   <p className="inline-flex items-center gap-2 text-sm font-bold text-leaf">
-                    <IcSpotify size={18} weight="fill" /> First episode
+                    <SpotifyLogo size={18} /> First episode
                   </p>
                   <h2 className="mt-4 text-[34px] font-extrabold leading-[1.05] sm:text-[48px]">{feature.guest}</h2>
                   <p className="mt-3 text-lg text-white/70">{feature.title}</p>

@@ -1,5 +1,4 @@
 import { useEffect, useRef, type ReactNode, type ElementType } from 'react';
-import { IconContext } from '@phosphor-icons/react';
 import Backdrop from './Backdrop';
 
 /* Fades children up as they enter the viewport. */
@@ -34,7 +33,7 @@ export function Reveal({
 
 export function IconProvider({ children }: { children: ReactNode }) {
   return (
-    <IconContext.Provider value={{ weight: 'duotone', size: 20 }}>{children}</IconContext.Provider>
+    <>{children}</>
   );
 }
 
@@ -55,7 +54,7 @@ export function IconTile({
     sun: 'bg-[#fdf1d3] text-[#a87300]',
   };
   const sizes = { sm: 'h-9 w-9 rounded-xl', md: 'h-12 w-12 rounded-2xl', lg: 'h-14 w-14 rounded-2xl' };
-  const px = { sm: 18, md: 24, lg: 28 };
+  const px = { sm: 22, md: 30, lg: 34 };
   return (
     <span className={`inline-grid shrink-0 place-items-center ${tones[tone]} ${sizes[size]}`}>
       <Icon size={px[size]} />

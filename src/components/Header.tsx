@@ -42,7 +42,7 @@ function Dropdown({ label, items, open, setOpen, active }: {
                 className="group flex items-center gap-4 rounded-2xl p-3 transition hover:bg-paper"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-leaf-tint text-leaf-deep transition group-hover:bg-leaf group-hover:text-ink">
-                  <Icon size={22} />
+                  <Icon size={27} />
                 </span>
                 <span className="flex-1">
                   <span className="block text-[15px] font-bold text-ink">{it.label}</span>
@@ -176,7 +176,7 @@ export default function Header() {
                   const Icon = ICONS[it.icon];
                   return (
                     <Link key={it.to} to={it.to} className={`flex items-center gap-3 border-b border-white p-3.5 last:border-0 ${pathname === it.to ? 'bg-leaf-tint' : ''}`}>
-                      <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-leaf-deep"><Icon size={20} /></span>
+                      <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-leaf-deep"><Icon size={25} /></span>
                       <span>
                         <span className="block font-bold">{it.label}</span>
                         <span className="block text-[13px] text-ink-mute">{it.sub}</span>

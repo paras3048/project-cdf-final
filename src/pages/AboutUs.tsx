@@ -16,12 +16,12 @@ export default function AboutUs() {
 
       <section className="pb-24 sm:pb-28">
         <div className="wrap">
-          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+          <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2">
             {[p1, p2].map((p, n) => (
               <Reveal key={p.name} delay={n * 120}><PersonCard p={p} big /></Reveal>
             ))}
           </div>
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4">
             {rest.map((p, n) => (
               <Reveal key={p.name} delay={(n % 4) * 90}><PersonCard p={p} /></Reveal>
             ))}

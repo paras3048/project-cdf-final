@@ -37,7 +37,7 @@ export default function TheFoundingTeam() {
       <section className="bg-white/60 py-20 sm:py-24">
         <div className="wrap">
           <SectionHead eyebrow="Core team" title="The people who built it with them." />
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
+          <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-5">
             {FOUNDERS.core.map((p, n) => (
               <Reveal key={p.name} delay={n * 80}><PersonCard p={p} /></Reveal>
             ))}

@@ -98,9 +98,9 @@ export default function Header() {
             <img src="/images/logo/1.png" alt="" className="h-full w-full object-cover" />
           </span>
           <span className="hidden leading-tight sm:block">
-            <span className="block text-[15px] font-extrabold">CDF MAC</span>
-            <span className={`block text-[12px] font-medium text-ink-mute transition-all duration-500 ${scrolled ? 'max-h-0 opacity-0' : 'max-h-5 opacity-100'}`}>
-              Connecting Dreams Foundation
+            <span className="block text-[15px] font-extrabold text-black">Connecting Dreams Foundation</span>
+            <span className={`block text-[12px] font-medium text-gray-500 transition-all duration-500 ${scrolled ? 'max-h-0 opacity-0' : 'max-h-5 opacity-100'}`}>
+              Maharaja Agrasen Chapter
             </span>
           </span>
         </Link>

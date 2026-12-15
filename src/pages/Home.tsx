@@ -5,11 +5,10 @@ import Backdrop, { Contours } from '../components/Backdrop';
 import { Reveal, SectionHead, IconTile } from '../components/ui';
 import { SCOPE, SDGS, SDG_LOGO, TESTIMONIALS, PODCASTS } from '../data';
 import {
-  IcArrow, IcCaretL, IcCaretR, IcMegaphone, IcPen, IcNetwork, IcPodcast, IcReport, IcLibrary, IcTeam,
+  IcArrow, IcCaretL, IcCaretR, IcSearch, IcSend, IcCalendar, IcPalette, IcCollab, IcMegaphone, IcPen, IcNetwork, IcPodcast, IcReport, IcLibrary, IcTeam,
 } from '../components/icons';
 
 const SCOPE_ICONS = { gtm: IcMegaphone, media: IcPen, community: IcNetwork } as const;
-const SCOPE_TONES = { gtm: 'leaf', media: 'sky', community: 'sun' } as const;
 
 export default function Home() {
   return (
@@ -102,6 +101,13 @@ function SdgBand() {
   );
 }
 
+const SCOPE_THEME = {
+  gtm: { panel: 'bg-leaf text-ink', tile: 'bg-white text-leaf-deep', line: '#ffffff', chip: 'bg-leaf-tint text-leaf-deep' },
+  media: { panel: 'bg-sky text-white', tile: 'bg-white text-sky-deep', line: '#ffffff', chip: 'bg-sky-tint text-sky-deep' },
+  community: { panel: 'bg-ink text-white', tile: 'bg-leaf text-ink', line: '#8bc21f', chip: 'bg-[#fdf1d3] text-[#a87300]' },
+} as const;
+const ITEM_ICONS = { search: IcSearch, send: IcSend, calendar: IcCalendar, palette: IcPalette, team: IcTeam, collab: IcCollab } as const;
+
 function Scope() {
   return (
     <section className="relative isolate py-24 sm:py-32">
@@ -113,32 +119,47 @@ function Scope() {
             intro="Three practices, run by students, for partners who need research, storytelling and reach."
           />
           <Reveal delay={100}>
-            <Link to="/impact-report" className="btn-ghost">See the results <IcArrow size={16} weight="bold" /></Link>
+            <Link to="/impact-report" className="btn-ghost">See the results <IcArrow size={16} /></Link>
           </Reveal>
         </div>
 
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {SCOPE.map((s, n) => (
-            <Reveal key={s.key} delay={n * 120} className="card group flex flex-col md:last:col-span-2 lg:last:col-span-1 p-7 transition duration-500 hover:-translate-y-1 hover:shadow-lift sm:p-8">
-              <div className="flex items-center justify-between">
-                <IconTile icon={SCOPE_ICONS[s.key as keyof typeof SCOPE_ICONS]} tone={SCOPE_TONES[s.key as keyof typeof SCOPE_TONES]} size="lg" />
-              </div>
-              <h3 className="mt-6 text-[24px] font-extrabold leading-tight">{s.title}</h3>
-              <div className="mt-6 space-y-5 border-t border-line pt-6">
-                {s.items.map((it) => (
-                  <div key={it.name}>
-                    <p className="text-[15px] font-bold">{it.name}</p>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{it.text}</p>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          ))}
+          {SCOPE.map((s, n) => {
+            const t = SCOPE_THEME[s.key as keyof typeof SCOPE_THEME];
+            const Icon = SCOPE_ICONS[s.key as keyof typeof SCOPE_ICONS];
+            return (
+              <Reveal
+                key={s.key}
+                delay={n * 120}
+                className="group flex flex-col overflow-hidden rounded-4xl bg-white shadow-card ring-1 ring-black/[.04] transition duration-500 hover:-translate-y-1.5 hover:shadow-lift md:last:col-span-2 lg:last:col-span-1"
+              >
+                <div className={`relative isolate flex min-h-[210px] flex-col overflow-hidden p-7 sm:min-h-[230px] sm:p-8 ${t.panel}`}>
+                  <Contours stroke={t.line} opacity={0.22} className="-z-10 transition duration-700 group-hover:scale-110" />
+                  <span className={`grid h-16 w-16 place-items-center rounded-2xl shadow-card transition duration-500 group-hover:-rotate-6 group-hover:scale-105 ${t.tile}`}>
+                    <Icon size={38} />
+                  </span>
+                  <h3 className="mt-auto pt-7 text-[26px] font-extrabold leading-[1.1]">{s.title}</h3>
+                </div>
+                <ul className="flex flex-1 flex-col divide-y divide-line px-7 py-2 sm:px-8">
+                  {s.items.map((it) => {
+                    const ItIcon = ITEM_ICONS[it.icon as keyof typeof ITEM_ICONS];
+                    return (
+                      <li key={it.name} className="flex gap-4 py-5">
+                        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${t.chip}`}>
+                          <ItIcon size={26} />
+                        </span>
+                        <div>
+                          <p className="text-[16px] font-bold">{it.name}</p>
+                          <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{it.text}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Reveal>
+            );
+          })}
         </div>
-
-        <Reveal className="mt-5 overflow-hidden rounded-4xl">
-          <img src="/images/home/3.JPG" alt="Students at a CDF MAC classroom session" className="h-[260px] w-full object-cover sm:h-[380px]" />
-        </Reveal>
       </div>
     </section>
   );

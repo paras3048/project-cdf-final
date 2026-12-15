@@ -41,10 +41,12 @@ export const SCOPE = [
     items: [
       {
         name: 'Market research',
+        icon: 'search',
         text: 'We conduct research and use advanced data mining techniques to identify and build comprehensive databases of qualified POCs.',
       },
       {
         name: 'Targeted outreach campaigns',
+        icon: 'send',
         text: 'We design and deploy multi-channel campaigns, including sophisticated email and professional messaging, structured to start engagement and build a pipeline of viable opportunities.',
       },
     ],
@@ -55,10 +57,12 @@ export const SCOPE = [
     items: [
       {
         name: 'Content management',
+        icon: 'calendar',
         text: 'Management of content across social media platforms, including strategic content planning, scheduling and performance analysis.',
       },
       {
         name: 'Creative asset production',
+        icon: 'palette',
         text: 'Our team handles professional copywriting and the creation of all visual assets, so every piece is high quality, on brand and says what it means to.',
       },
     ],
@@ -69,10 +73,12 @@ export const SCOPE = [
     items: [
       {
         name: 'Network mobilization',
+        icon: 'team',
         text: 'We use our student database and the internal CDF network for effective community outreach, building collaboration and shared objectives.',
       },
       {
         name: 'Strategic engagement initiatives',
+        icon: 'collab',
         text: 'Our community management works online and in person. We run programs that build strong community ties and raise the overall value of the network.',
       },
     ],

@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import Backdrop from './Backdrop';
 import { LINKS, NAV } from '../data';
-import { IcPin, IcOut, IcArrow } from './icons';
-import { LinkedInLogo, InstagramLogo, YouTubeLogo, GmailLogo } from './BrandLogos';
+import { IcOut, IcArrow } from './icons';
+import { LinkedInLogo, InstagramLogo, YouTubeLogo, GmailLogo, GoogleMapsLogo } from './BrandLogos';
 
 const SOCIAL = [
   { href: LINKS.linkedin, label: 'LinkedIn', sub: 'Follow our journey', icon: LinkedInLogo },
@@ -46,7 +46,7 @@ export default function Footer() {
               Connecting ideas, people and purpose to create meaningful impact through the CDF MAC Chapter.
             </p>
             <a href={LINKS.maps} target="_blank" rel="noreferrer" className="group mt-6 flex w-full max-w-sm items-center gap-3 rounded-2xl bg-white p-3 pr-4 ring-1 ring-line transition hover:ring-ink">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-tint text-sky-deep"><IcPin size={20} /></span>
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-paper"><GoogleMapsLogo size={24} /></span>
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block text-[15px] font-bold">Maharaja Agrasen College</span>
                 <span className="block text-[13px] text-ink-mute">University of Delhi</span>

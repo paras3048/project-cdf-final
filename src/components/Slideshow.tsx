@@ -47,7 +47,7 @@ export default function Slideshow() {
           </div>
           <p className="mt-5 text-lg text-white/85 sm:text-xl">{SLIDES[i].description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/about-cdf" className="btn-leaf hover:!bg-white hover:!text-ink">
+            <Link to="/about-cdf" className="btn bg-white text-ink hover:bg-white/85">
               Discover our work <IcArrow size={16} weight="bold" />
             </Link>
           </div>
@@ -61,7 +61,7 @@ export default function Slideshow() {
               aria-selected={n === i}
               aria-label={`Show slide ${n + 1}`}
               onClick={() => setI(n)}
-              className={`h-2.5 rounded-full transition-all duration-500 ${n === i ? 'w-8 bg-leaf' : 'w-2.5 bg-white/50 hover:bg-white/80'}`}
+              className={`h-2.5 rounded-full transition-all duration-500 ${n === i ? 'w-8 bg-white' : 'w-2.5 bg-white/40 hover:bg-white/70'}`}
             />
           ))}
         </div>

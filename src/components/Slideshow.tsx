@@ -21,7 +21,8 @@ export default function Slideshow() {
         >
           <img
             src={s.image}
-            alt=""
+            alt={n === 0 ? 'Speaker addressing teachers at a CDF MAC Changemaker Labs training camp' : ''}
+            loading={n === 0 ? 'eager' : 'lazy'}
             className={`h-full w-full object-cover ${n === i ? 'animate-kenburns' : ''}`}
           />
         </div>
@@ -32,17 +33,17 @@ export default function Slideshow() {
 
       <div className="wrap relative flex h-full flex-col justify-end pb-12 sm:pb-20">
         <div className="max-w-3xl text-white">
-          <div className="relative min-h-[2.1em] text-[40px] font-extrabold leading-[1.04] sm:text-[60px] lg:text-[80px]">
+          <h1 className="sr-only">Connecting Dreams Foundation MAC Chapter, Maharaja Agrasen College: a student-run incubator for social impact</h1>
+          <div aria-hidden className="relative min-h-[2.1em] text-[40px] font-extrabold leading-[1.04] sm:text-[60px] lg:text-[80px]">
             {SLIDES.map((s, n) => (
-              <h1
+              <p
                 key={s.title}
-                aria-hidden={n !== i}
                 className={`absolute inset-x-0 bottom-0 transition duration-700 ${
                   n === i ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
                 }`}
               >
                 {s.title}
-              </h1>
+              </p>
             ))}
           </div>
           <p className="mt-5 text-lg text-white/85 sm:text-xl">{SLIDES[i].description}</p>

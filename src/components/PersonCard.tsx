@@ -6,10 +6,15 @@ import { LinkedInLogo, GmailLogo } from './BrandLogos';
 export default function PersonCard({ p, big = false }: { p: Person; big?: boolean }) {
   return (
     <article
-      className={`group relative isolate overflow-hidden bg-sky-tint shadow-card ring-1 ring-black/[.04] transition duration-500 hover:-translate-y-1 hover:shadow-lift ${
-        big ? 'aspect-[4/5] rounded-[28px] sm:rounded-4xl' : 'aspect-[3/4] rounded-3xl'
+      className={`group relative border border-[#d9dfd6] bg-white shadow-card transition duration-500 hover:-translate-y-1 hover:border-leaf hover:shadow-lift ${
+        big ? 'rounded-[30px] p-2 sm:rounded-[34px] sm:p-2.5' : 'rounded-[24px] p-1.5 sm:p-2'
       }`}
     >
+      <div
+        className={`relative isolate overflow-hidden bg-sky-tint ${
+          big ? 'aspect-[4/5] rounded-[22px] sm:rounded-[26px]' : 'aspect-[3/4] rounded-[18px]'
+        }`}
+      >
       <img
         src={p.image}
         alt={p.name}
@@ -47,6 +52,7 @@ export default function PersonCard({ p, big = false }: { p: Person; big?: boolea
         <p className={`mt-1 font-semibold leading-snug text-leaf-deep ${big ? 'text-[14px] sm:text-[15px]' : 'text-[12px] sm:text-[13px]'}`}>
           {p.position}
         </p>
+      </div>
       </div>
     </article>
   );

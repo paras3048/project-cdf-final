@@ -66,7 +66,7 @@ export default function AboutCDF() {
       <section className="relative isolate overflow-hidden bg-ink py-24 sm:py-28">
         <div className="wrap">
           <SectionHead dark eyebrow="What drives us" title="Our core values." />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {VALUES.map((v, n) => (
               <Reveal key={v.title} delay={n * 120} className="rounded-4xl bg-white/[.06] p-8 ring-1 ring-white/10 transition duration-500 hover:bg-white/[.1]">
                 <IconTile icon={v.icon} tone={v.tone} size="lg" />

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Slideshow from '../components/Slideshow';
 import Backdrop from '../components/Backdrop';
@@ -117,9 +117,9 @@ function Scope() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SCOPE.map((s, n) => (
-            <Reveal key={s.key} delay={n * 120} className="card group flex flex-col p-7 transition duration-500 hover:-translate-y-1 hover:shadow-lift sm:p-8">
+            <Reveal key={s.key} delay={n * 120} className="card group flex flex-col md:last:col-span-2 lg:last:col-span-1 p-7 transition duration-500 hover:-translate-y-1 hover:shadow-lift sm:p-8">
               <div className="flex items-center justify-between">
                 <IconTile icon={SCOPE_ICONS[s.key as keyof typeof SCOPE_ICONS]} tone={SCOPE_TONES[s.key as keyof typeof SCOPE_TONES]} size="lg" />
               </div>
@@ -177,7 +177,7 @@ function KnowledgeTeaser() {
     <section className="py-24 sm:py-32">
       <div className="wrap">
         <SectionHead eyebrow="Knowledge Hub" title="Learn with us." intro="Conversations, reports and open resources from the chapter." />
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((c, n) => (
             <Reveal key={c.to} delay={n * 120}>
               <Link to={c.to} className="card group block overflow-hidden transition duration-500 hover:-translate-y-1 hover:shadow-lift">
@@ -204,41 +204,105 @@ function KnowledgeTeaser() {
 }
 
 function Testimonials() {
-  const track = useRef<HTMLDivElement>(null);
-  const go = (dir: number) => {
-    const el = track.current;
-    if (!el) return;
-    const card = el.firstElementChild as HTMLElement | null;
-    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 320) + 20), behavior: 'smooth' });
+  const n = TESTIMONIALS.length;
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touch = useRef<number | null>(null);
+  const go = (d: number) => setI((p) => (p + d + n) % n);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setTimeout(() => go(1), 5000);
+    return () => clearTimeout(t);
+  }, [i, paused]);
+
+  /* position of each card relative to the active one: -2..2 shown */
+  const place = (k: number) => {
+    let d = k - i;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    return d;
   };
+  const style = (d: number): React.CSSProperties => {
+    const a = Math.abs(d);
+    const x = a === 0 ? 0 : a === 1 ? 64 : 116;
+    const scale = a === 0 ? 1 : a === 1 ? 0.8 : 0.64;
+    return {
+      transform: `translateX(${Math.sign(d) * x}%) scale(${scale})`,
+      zIndex: 30 - a * 10,
+      opacity: a > 2 ? 0 : a === 2 ? 0.55 : a === 1 ? 0.85 : 1,
+      pointerEvents: a > 2 ? 'none' : 'auto',
+    };
+  };
+
   return (
-    <section className="relative isolate overflow-hidden py-24 sm:py-32">
+    <section className="relative isolate overflow-hidden pb-24 pt-36 sm:pb-32 sm:pt-44 lg:pt-32">
       {/* the original testimonial background, kept as is */}
       <Backdrop variant="section" />
       <div className="wrap">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHead eyebrow="Testimonials" title="In their words." intro="What members and founders say about building the chapter." />
-          <div className="flex gap-2">
-            <button onClick={() => go(-1)} aria-label="Previous testimonial" className="grid h-12 w-12 place-items-center rounded-full bg-white shadow-card ring-1 ring-line transition hover:bg-ink hover:text-white">
-              <IcBack size={20} weight="bold" />
-            </button>
-            <button onClick={() => go(1)} aria-label="Next testimonial" className="grid h-12 w-12 place-items-center rounded-full bg-ink text-white shadow-card transition hover:bg-leaf hover:text-ink">
-              <IcArrow size={20} weight="bold" />
-            </button>
-          </div>
-        </div>
+        <SectionHead align="center" eyebrow="Testimonials" title="In their words." intro="What members and founders say about building the chapter." />
       </div>
+
       <div
-        ref={track}
+        className="relative mt-12 sm:mt-16"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onTouchStart={(e) => { touch.current = e.touches[0].clientX; setPaused(true); }}
+        onTouchEnd={(e) => {
+          if (touch.current !== null) {
+            const dx = e.changedTouches[0].clientX - touch.current;
+            if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+          }
+          touch.current = null; setPaused(false);
+        }}
         onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); }}
         tabIndex={0}
-        className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 sm:px-8 lg:px-[max(2rem,calc((100vw-1240px)/2+2rem))]"
+        aria-roledescription="carousel"
+        aria-label="Testimonials"
       >
-        {TESTIMONIALS.map((src, n) => (
-          <figure key={src} className="relative w-[78vw] max-w-[340px] shrink-0 snap-start">
-            <img src={src} alt={`Testimonial ${n + 1} from a CDF MAC member`} className="w-full rounded-4xl shadow-lift" loading="lazy" />
-          </figure>
-        ))}
+        <div className="relative mx-auto aspect-[4/5] w-[68vw] max-w-[250px] sm:w-[300px] sm:max-w-none lg:w-[340px]">
+          {TESTIMONIALS.map((src, k) => {
+            const d = place(k);
+            const a = Math.abs(d);
+            return (
+              <button
+                key={src}
+                type="button"
+                onClick={() => d !== 0 && go(d)}
+                aria-hidden={d !== 0}
+                tabIndex={d === 0 ? 0 : -1}
+                className={`absolute inset-0 origin-center transition-all duration-700 ease-[cubic-bezier(.2,.7,.2,1)] ${a === 2 ? 'hidden md:block' : ''} ${d === 0 ? 'cursor-default' : 'cursor-pointer'}`}
+                style={style(d)}
+              >
+                <img
+                  src={src}
+                  alt={d === 0 ? `Testimonial ${k + 1} of ${n} from a CDF MAC member` : ''}
+                  className={`h-full w-full rounded-3xl object-cover transition-shadow duration-700 ${d === 0 ? 'shadow-lift' : 'shadow-card'}`}
+                  loading={a <= 2 ? 'eager' : 'lazy'}
+                />
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-10 flex items-center justify-center gap-4">
+          <button onClick={() => go(-1)} aria-label="Previous testimonial" className="grid h-12 w-12 place-items-center rounded-full bg-white shadow-card ring-1 ring-line transition hover:bg-ink hover:text-white">
+            <IcBack size={20} weight="bold" />
+          </button>
+          <div className="flex gap-2">
+            {TESTIMONIALS.map((src, k) => (
+              <button
+                key={src}
+                onClick={() => setI(k)}
+                aria-label={`Show testimonial ${k + 1}`}
+                className={`h-2.5 rounded-full transition-all duration-500 ${k === i ? 'w-7 bg-ink' : 'w-2.5 bg-ink/20 hover:bg-ink/40'}`}
+              />
+            ))}
+          </div>
+          <button onClick={() => go(1)} aria-label="Next testimonial" className="grid h-12 w-12 place-items-center rounded-full bg-ink text-white shadow-card transition hover:bg-leaf hover:text-ink">
+            <IcArrow size={20} weight="bold" />
+          </button>
+        </div>
       </div>
     </section>
   );

@@ -15,7 +15,7 @@ export default function Footer() {
       <Backdrop variant="footer" />
       <div className="wrap pb-8 pt-16 sm:pt-20">
         {/* CTA */}
-        <div className="flex flex-col justify-between gap-8 rounded-5xl bg-ink p-8 text-white sm:p-12 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-8 rounded-4xl bg-ink p-7 text-white sm:rounded-5xl sm:p-12 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <p className="text-sm font-bold text-leaf">Have an idea worth connecting?</p>
             <h2 className="mt-3 text-[30px] font-extrabold leading-[1.1] sm:text-[40px]">
@@ -26,14 +26,14 @@ export default function Footer() {
             <Link to="/contact" className="btn-leaf hover:!bg-white">
               Get in touch <IcArrow size={16} weight="bold" />
             </Link>
-            <a href={`mailto:${LINKS.email}`} className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">
+            <a href={`mailto:${LINKS.email}`} className="btn break-all bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">
               <IcMail size={18} /> {LINKS.email}
             </a>
           </div>
         </div>
 
-        <div className="mt-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-          <div>
+        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+          <div className="col-span-2 lg:col-span-1">
             <Link to="/" className="flex items-center gap-3">
               <img src="/images/logo/1.png" alt="" className="h-14 w-14 rounded-2xl bg-white object-contain ring-1 ring-line" />
               <span>
@@ -44,8 +44,13 @@ export default function Footer() {
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-ink-soft">
               Connecting ideas, people and purpose to create meaningful impact through the CDF MAC Chapter.
             </p>
-            <a href={LINKS.maps} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold ring-1 ring-line hover:ring-ink">
-              <IcPin size={18} className="text-sky" /> Maharaja Agrasen College, University of Delhi
+            <a href={LINKS.maps} target="_blank" rel="noreferrer" className="group mt-6 flex w-full max-w-sm items-center gap-3 rounded-2xl bg-white p-3 pr-4 ring-1 ring-line transition hover:ring-ink">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-tint text-sky-deep"><IcPin size={20} /></span>
+              <span className="min-w-0 flex-1 leading-tight">
+                <span className="block text-[15px] font-bold">Maharaja Agrasen College</span>
+                <span className="block text-[13px] text-ink-mute">University of Delhi</span>
+              </span>
+              <IcOut size={16} weight="bold" className="shrink-0 text-ink-mute transition group-hover:text-ink" />
             </a>
           </div>
 
@@ -56,9 +61,9 @@ export default function Footer() {
           ]} />
           <FooterCol title="Knowledge Hub" links={NAV.knowledge.map((i) => ({ to: i.to, label: i.label }))} />
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <p className="text-sm font-bold text-ink">Connect</p>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-1">
               {SOCIAL.map(({ href, label, sub, icon: Icon }) => (
                 <li key={label}>
                   <a href={href} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-line transition hover:ring-ink">

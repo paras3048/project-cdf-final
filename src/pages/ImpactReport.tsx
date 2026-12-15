@@ -39,7 +39,7 @@ export default function ImpactReport() {
               <p className="text-sm font-bold text-leaf-deep">What the report covers</p>
               <h2 className="h-section mt-3 max-w-2xl">Three practices, one review.</h2>
             </Reveal>
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {SCOPE.map((s, n) => (
                 <Reveal key={s.key} delay={n * 100} className="card p-7">
                   <IconTile icon={ICONS[n]} tone={(['leaf', 'sky', 'sun'] as const)[n]} />

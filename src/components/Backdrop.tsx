@@ -62,7 +62,7 @@ export default function Backdrop({
               variant === 'hero'
                 ? '-right-24 -top-24 h-[300px] w-[430px] md:-right-16 md:h-[420px] md:w-[620px]'
                 : variant === 'section'
-                  ? '-right-28 -top-28 h-[260px] w-[380px] md:h-[360px] md:w-[540px]'
+                  ? '-right-24 -top-24 h-[190px] w-[280px] sm:-right-28 sm:-top-28 sm:h-[260px] sm:w-[380px] lg:h-[360px] lg:w-[540px]'
                   : '-right-32 -top-40 h-[280px] w-[420px] md:h-[400px] md:w-[600px]'
             }`}
           />

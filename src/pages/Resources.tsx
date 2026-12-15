@@ -21,7 +21,7 @@ export default function Resources() {
                 </div>
                 <div className="flex flex-1 items-end justify-between gap-4 p-6">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-tint px-2.5 py-1 text-[12px] font-bold text-sky-deep">
+                    <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-sky-deep">
                       <IcNotion size={14} weight="fill" /> {r.kind}
                     </span>
                     <h3 className="mt-3 text-xl font-extrabold leading-snug">{r.title}</h3>

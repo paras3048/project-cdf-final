@@ -20,7 +20,7 @@ function Dropdown({ label, items, open, setOpen, active }: {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-semibold transition ${
+        className={`flex items-center gap-1.5 rounded-xl px-4 py-2 text-[15px] font-semibold transition ${
           active ? 'bg-ink text-white' : 'text-ink hover:bg-ink/5'
         }`}
       >
@@ -87,15 +87,15 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-4">
       <nav
-        className={`flex items-center justify-between rounded-full bg-white/75 ring-1 ring-white/80 backdrop-blur-xl transition-all duration-500 ease-out ${
+        className={`flex items-center justify-between rounded-2xl border border-white bg-white/80 backdrop-blur-xl transition-all duration-500 ease-out ${
           scrolled
-            ? 'w-full max-w-[860px] py-1.5 pl-1.5 pr-1.5 shadow-glass'
-            : 'w-full max-w-[1240px] py-2 pl-2 pr-2 shadow-[0_4px_24px_-8px_rgba(13,36,51,.12)]'
+            ? 'w-full max-w-[1000px] px-2.5 py-2 shadow-[0_10px_40px_rgba(0,0,0,0.10)]'
+            : 'w-full max-w-[1240px] px-3 py-2.5 shadow-[0_8px_35px_rgba(0,0,0,0.07)] sm:px-4'
         }`}
       >
-        <Link to="/" className="flex items-center gap-3 rounded-full pr-3" aria-label="CDF MAC Chapter home">
-          <span className={`grid place-items-center overflow-hidden rounded-full bg-white ring-1 ring-line transition-all duration-500 ${scrolled ? 'h-10 w-10' : 'h-12 w-12'}`}>
-            <img src="/images/logo/1.png" alt="" className="h-full w-full scale-110 object-contain" />
+        <Link to="/" className="flex items-center gap-3 rounded-xl pr-3" aria-label="CDF MAC Chapter home">
+          <span className={`grid place-items-center overflow-hidden rounded-xl bg-white shadow-[0_4px_18px_rgba(0,0,0,0.10)] transition-all duration-500 ${scrolled ? 'h-10 w-10' : 'h-11 w-11 sm:h-12 sm:w-12'}`}>
+            <img src="/images/logo/1.png" alt="" className="h-full w-full object-cover" />
           </span>
           <span className="hidden leading-tight sm:block">
             <span className="block text-[15px] font-extrabold">CDF MAC</span>
@@ -105,12 +105,12 @@ export default function Header() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           <NavLink
             to="/"
             end
             className={({ isActive }) =>
-              `rounded-full px-4 py-2 text-[15px] font-semibold transition ${isActive ? 'bg-ink text-white' : 'text-ink hover:bg-ink/5'}`
+              `rounded-xl px-4 py-2 text-[15px] font-semibold transition ${isActive ? 'bg-ink text-white' : 'text-ink hover:bg-ink/5'}`
             }
           >
             Home
@@ -120,7 +120,7 @@ export default function Header() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Link to="/contact" className="btn-leaf hidden !py-2.5 md:inline-flex">
+          <Link to="/contact" className="btn-leaf hidden !rounded-xl !py-2.5 lg:inline-flex">
             Contact us
             <IcArrow size={16} weight="bold" />
           </Link>
@@ -128,7 +128,7 @@ export default function Header() {
             type="button"
             onClick={() => setMenu(true)}
             aria-label="Open menu"
-            className="flex items-center gap-2 rounded-full bg-ink py-2.5 pl-4 pr-3.5 text-[14px] font-bold text-white md:hidden"
+            className="flex items-center gap-2 rounded-xl bg-ink py-2.5 pl-4 pr-3.5 text-[14px] font-bold text-white lg:hidden"
           >
             Menu <IcMenu size={18} weight="bold" />
           </button>
@@ -137,7 +137,7 @@ export default function Header() {
 
       {/* Mobile sheet */}
       <div
-        className={`fixed inset-0 z-50 md:hidden ${menu ? 'visible' : 'invisible'}`}
+        className={`fixed inset-0 z-50 lg:hidden ${menu ? 'visible' : 'invisible'}`}
         aria-hidden={!menu}
       >
         <div
@@ -145,7 +145,7 @@ export default function Header() {
           className={`absolute inset-0 bg-ink/40 backdrop-blur-sm transition-opacity duration-300 ${menu ? 'opacity-100' : 'opacity-0'}`}
         />
         <div
-          className={`absolute inset-x-3 bottom-3 max-h-[88vh] overflow-y-auto rounded-4xl bg-white p-3 shadow-lift transition duration-500 ease-out ${
+          className={`absolute inset-x-3 bottom-3 mx-auto max-h-[88vh] max-w-[560px] overflow-y-auto rounded-3xl bg-white p-3 shadow-lift transition duration-500 ease-out ${
             menu ? 'translate-y-0' : 'translate-y-[110%]'
           }`}
         >

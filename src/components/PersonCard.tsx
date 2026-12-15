@@ -6,7 +6,7 @@ import { LinkedInLogo, GmailLogo } from './BrandLogos';
 export default function PersonCard({ p, big = false }: { p: Person; big?: boolean }) {
   return (
     <article
-      className={`group relative border border-[#d9dfd6] bg-white shadow-card transition duration-500 hover:-translate-y-1 hover:border-leaf hover:shadow-lift ${
+      className={`group relative border-2 border-sky bg-white shadow-card transition duration-500 hover:-translate-y-1 hover:border-sky-deep hover:shadow-lift ${
         big ? 'rounded-[30px] p-2 sm:rounded-[34px] sm:p-2.5' : 'rounded-[24px] p-1.5 sm:p-2'
       }`}
     >
@@ -49,7 +49,7 @@ export default function PersonCard({ p, big = false }: { p: Person; big?: boolea
         <h3 className={`font-extrabold leading-tight text-ink ${big ? 'text-xl sm:text-2xl' : 'text-[15px] sm:text-[17px]'}`}>
           {p.name}
         </h3>
-        <p className={`mt-1 font-semibold leading-snug text-leaf-deep ${big ? 'text-[14px] sm:text-[15px]' : 'text-[12px] sm:text-[13px]'}`}>
+        <p className={`mt-1 font-semibold leading-snug text-gray-500 ${big ? 'text-[14px] sm:text-[15px]' : 'text-[12px] sm:text-[13px]'}`}>
           {p.position}
         </p>
       </div>

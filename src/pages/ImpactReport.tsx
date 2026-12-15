@@ -1,6 +1,7 @@
 import { PageShell, PageHero, Reveal, IconTile } from '../components/ui';
 import { LINKS, SCOPE } from '../data';
-import { IcReport, IcOut, IcLinkedin, IcMegaphone, IcPen, IcNetwork } from '../components/icons';
+import { LinkedInLogo } from '../components/BrandLogos';
+import { IcReport, IcOut, IcMegaphone, IcPen, IcNetwork } from '../components/icons';
 
 const ICONS = [IcMegaphone, IcPen, IcNetwork];
 
@@ -28,7 +29,7 @@ export default function ImpactReport() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href={LINKS.impactReport} target="_blank" rel="noreferrer" className="btn-leaf hover:!bg-white">
-                  <IcLinkedin size={18} weight="fill" /> View the report <IcOut size={16} weight="bold" />
+                  <LinkedInLogo size={18} /> View the report <IcOut size={16} weight="bold" />
                 </a>
               </div>
             </div>

@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import Backdrop from './Backdrop';
 import { LINKS, NAV } from '../data';
-import { IcLinkedin, IcInstagram, IcYoutube, IcPin, IcMail, IcOut, IcArrow } from './icons';
+import { IcPin, IcMail, IcOut, IcArrow } from './icons';
+import { LinkedInLogo, InstagramLogo, YouTubeLogo } from './BrandLogos';
 
 const SOCIAL = [
-  { href: LINKS.linkedin, label: 'LinkedIn', sub: 'Follow our journey', icon: IcLinkedin },
-  { href: LINKS.instagram, label: 'Instagram', sub: '@cdfmac', icon: IcInstagram },
-  { href: LINKS.youtube, label: 'YouTube', sub: 'Watch our stories', icon: IcYoutube },
+  { href: LINKS.linkedin, label: 'LinkedIn', sub: 'Follow our journey', icon: LinkedInLogo },
+  { href: LINKS.instagram, label: 'Instagram', sub: '@cdfmac', icon: InstagramLogo },
+  { href: LINKS.youtube, label: 'YouTube', sub: 'Watch our stories', icon: YouTubeLogo },
 ];
 
 export default function Footer() {
@@ -67,8 +68,8 @@ export default function Footer() {
               {SOCIAL.map(({ href, label, sub, icon: Icon }) => (
                 <li key={label}>
                   <a href={href} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-line transition hover:ring-ink">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-tint text-sky-deep transition group-hover:bg-sky group-hover:text-white">
-                      <Icon size={20} />
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-paper transition group-hover:scale-105">
+                      <Icon size={22} />
                     </span>
                     <span className="flex-1">
                       <span className="block text-[15px] font-bold">{label}</span>

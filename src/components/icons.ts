@@ -13,6 +13,8 @@ export {
   Buildings as IcOrg,
   Plant as IcSeed,
   CaretDown as IcCaret,
+  CaretLeft as IcCaretL,
+  CaretRight as IcCaretR,
   ArrowUpRight as IcOut,
   ArrowRight as IcArrow,
   ArrowLeft as IcBack,

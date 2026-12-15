@@ -1,7 +1,8 @@
 import type { ElementType, ReactNode } from 'react';
 import { PageShell, PageHero, Reveal, IconTile } from '../components/ui';
 import { LINKS } from '../data';
-import { IcMail, IcPin, IcPhone, IcCalendar, IcOut, IcArrow, IcLinkedin, IcInstagram, IcYoutube } from '../components/icons';
+import { IcMail, IcPin, IcPhone, IcCalendar, IcOut, IcArrow } from '../components/icons';
+import { LinkedInLogo, InstagramLogo, YouTubeLogo } from '../components/BrandLogos';
 
 const PHONES = [
   { num: '+91 97170 62028', tel: '+919717062028', who: 'Medhansh, Co-President' },
@@ -76,9 +77,9 @@ export default function Contact() {
             <p className="font-bold">Follow the chapter</p>
             <div className="flex flex-wrap gap-2">
               {[
-                { href: LINKS.linkedin, label: 'LinkedIn', icon: IcLinkedin },
-                { href: LINKS.instagram, label: 'Instagram', icon: IcInstagram },
-                { href: LINKS.youtube, label: 'YouTube', icon: IcYoutube },
+                { href: LINKS.linkedin, label: 'LinkedIn', icon: LinkedInLogo },
+                { href: LINKS.instagram, label: 'Instagram', icon: InstagramLogo },
+                { href: LINKS.youtube, label: 'YouTube', icon: YouTubeLogo },
               ].map(({ href, label, icon: Icon }) => (
                 <a key={label} href={href} target="_blank" rel="noreferrer" className="btn-ghost !py-2.5"><Icon size={18} /> {label}</a>
               ))}

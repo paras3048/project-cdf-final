@@ -6,7 +6,7 @@ import { LinkedInLogo, GmailLogo } from './BrandLogos';
 export default function PersonCard({ p, big = false }: { p: Person; big?: boolean }) {
   return (
     <article
-      className={`group relative bg-sky shadow-card transition duration-500 hover:-translate-y-1 hover:bg-sky-deep hover:shadow-lift ${
+      className={`group relative bg-ink shadow-card transition duration-500 hover:-translate-y-1 hover:bg-[#173a52] hover:shadow-lift ${
         big ? 'rounded-[30px] p-2 sm:rounded-[34px] sm:p-2.5' : 'rounded-[24px] p-1.5 sm:p-2'
       }`}
     >

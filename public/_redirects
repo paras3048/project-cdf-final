@@ -1,1 +1,7 @@
-/*    /index.html   200
+# Old URLs that appeared in the previous sitemap
+/team       /about-us        301
+/projects   /impact-report   301
+/archive    /resources       301
+
+# Every real page is a prerendered file. Anything else is a real 404.
+/*          /404.html        404
